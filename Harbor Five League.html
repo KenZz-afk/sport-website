@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harbor Five League</title>
+<meta name="claude:search" content="A futsal league website with a court-shaped hero showing the next match, a live-calculated league table and round-by-round fixtures and results. Click a team to follow it. Looks like a painted sports-hall floor. Similar to a local amateur league site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--floor:#2a5ea6;--floor-d:#214c88;--line:#f6f3ea;--ink:#0f1c36;--paper:#f6f3ea;--tape:#f3d03e;--goal:#ef6a24;--mute:#5d6a82;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#e9e6dc;--ink:#0b1630}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,.big{font-family:"Big Shoulders Display","Impact",sans-serif;font-weight:900;line-height:.9;margin:0;text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:var(--line)}
+.logo{font:900 26px "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+nav{display:flex;gap:20px;font-weight:500}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+
+/* hero court */
+.court{position:relative;color:var(--line);margin:8px 0 0}
+.court svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.court .grid{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:56px 32px;min-height:420px}
+.side h1{font-size:clamp(52px,10vw,132px)}
+.side.r{text-align:right}
+.side small{display:block;font-size:15px;margin-top:14px;opacity:.9;max-width:22ch}
+.side.r small{margin-left:auto}
+.ko{width:150px;height:150px;border-radius:50%;background:var(--floor);display:grid;place-content:center;text-align:center;border:3px solid var(--line)}
+.ko b{font:900 46px "Big Shoulders Display",sans-serif;line-height:1}
+.ko span{font-size:13px}
+.strip{display:flex;gap:10px;flex-wrap:wrap;color:var(--line);padding:18px 0 40px}
+.strip span{background:var(--tape);color:var(--ink);padding:5px 12px;font-weight:600;font-size:14px;border-radius:3px}
+.strip p{margin:0;align-self:center;opacity:.92}
+
+/* sheet */
+.sheet{background:var(--paper);padding:48px 0 64px;border-top:8px solid var(--tape)}
+.sheet h2{font-size:clamp(40px,6vw,64px);margin-bottom:8px}
+.lede{color:var(--mute);margin:0 0 24px;max-width:56ch}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:440px;font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:13px;color:var(--mute);text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink)}
+th:nth-child(2){text-align:left}
+td{padding:11px 8px;text-align:right;border-bottom:1px solid #0f1c3622}
+td:nth-child(2){text-align:left;font-weight:600}
+td:first-child{width:32px;color:var(--mute)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#0f1c360d}
+tbody tr.on{background:var(--tape)}
+td.pts{font-weight:700}
+tr.top td:first-child{box-shadow:inset 4px 0 var(--goal)}
+.form i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:3px}
+.W{background:#2a8a4f}.D{background:#b9b4a4}.L{background:#c9372c}
+.legend{font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:600 15px "Instrument Sans",sans-serif;padding:7px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:999px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.m{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid #0f1c3622}
+.m .t{font-weight:600}.m .t:last-child{text-align:right}
+.m .sc{font:900 30px "Big Shoulders Display",sans-serif;min-width:84px;text-align:center}
+.m .sc.up{font:600 14px "Instrument Sans",sans-serif;color:var(--mute)}
+.m.hl{background:var(--tape);margin:0 -10px;padding:14px 10px}
+.m .w{opacity:1}.m .l{opacity:.55}
+.note{margin-top:18px;font-size:14px;color:var(--mute)}
+.join{margin-top:56px;background:var(--ink);color:var(--paper);padding:32px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-radius:4px}
+.join h2{font-size:40px;margin:0}.join p{margin:6px 0 0;opacity:.85}
+.join button{font:700 16px "Instrument Sans",sans-serif;background:var(--tape);color:var(--ink);border:0;padding:14px 22px;border-radius:4px;cursor:pointer}
+.join .ok{color:var(--tape);font-weight:600}
+footer{background:var(--ink);color:#f6f3ea99;padding:22px 0;font-size:14px}
+@media (max-width:800px){
+ .cols{grid-template-columns:1fr;gap:40px}
+ .court .grid{grid-template-columns:1fr;text-align:center;padding:40px 20px;min-height:0}
+ .side.r{text-align:center}.side small,.side.r small{margin-inline:auto}
+ .ko{margin:8px auto}
+ .join{grid-template-columns:1fr}
+ nav{gap:14px;font-size:14px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .ko{animation:pop .7s cubic-bezier(.2,1.4,.4,1) .15s both}
+ @keyframes pop{from{transform:scale(.4);opacity:0}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <a class="logo" href="#top">Harbor Five</a>
+  <nav><a href="#table">Table</a><a href="#fixtures">Fixtures</a><a href="#join">Join</a></nav>
+ </header>
+
+ <section class="court" id="top" aria-label="Next match">
+  <svg class="lines" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+   <g fill="none" stroke="#f6f3ea" stroke-width="3" vector-effect="non-scaling-stroke">
+    <rect x="2" y="2" width="996" height="416" vector-effect="non-scaling-stroke"/>
+    <line x1="500" y1="2" x2="500" y2="418" vector-effect="non-scaling-stroke"/>
+    <path d="M2 110 H90 A60 60 0 0 1 90 310 H2" vector-effect="non-scaling-stroke"/>
+    <path d="M998 110 H910 A60 60 0 0 0 910 310 H998" vector-effect="non-scaling-stroke"/>
+   </g>
+  </svg>
+  <div class="grid">
+   <div class="side"><h1>Dockside FC</h1><small>Unbeaten. Three wins, one draw, one goal conceded in the last two.</small></div>
+   <div class="ko"><div><b>19:30</b><span>Sat 12 Dec<br>Hall B</span></div></div>
+   <div class="side r"><h1>Tram Line United</h1><small>Lost twice in a row. Need a result to stay in the top four.</small></div>
+  </div>
+ </section>
+ <div class="strip"><span>Round 5 of 7</span><p>Doors open 19:00. Entry is free, bring your own water.</p></div>
+</div>
+
+<main class="sheet">
+ <div class="wrap">
+  <div class="cols">
+   <section id="table">
+    <h2>Table</h2>
+    <p class="lede">Worked out from the results on the right. Click a team to find its matches.</p>
+    <div class="scroll"><table>
+     <thead><tr><th></th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead>
+     <tbody id="tb"></tbody>
+    </table></div>
+    <div class="legend">Form, latest on the right:<i class="W"></i>win<i class="D"></i>draw<i class="L"></i>loss. Orange marker: top four reach the play-offs.</div>
+   </section>
+
+   <section id="fixtures">
+    <h2>Fixtures</h2>
+    <p class="lede">Pick a round.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Round"></div>
+    <div id="ms"></div>
+    <p class="note" id="note"></p>
+   </section>
+  </div>
+
+  <section class="join" id="join">
+   <div id="jmsg"><h2>Short a player?</h2><p>Teams of five, two rounds a month, all levels. Add your name and a captain will call.</p></div>
+   <button id="jb" type="button">Add me to the sub list</button>
+  </section>
+ </div>
+</main>
+<footer><div class="wrap">Harbor Five League. Matches every Saturday evening, Hall B.</div></footer>
+
+<script>
+const R=[
+ [["Dockside FC",3,"Red Lantern",1],["Tram Line United",2,"Salt Works",2],["Night Market",4,"Bridge Street",0],["Kiln Athletic",1,"Old Pier",3]],
+ [["Red Lantern",2,"Tram Line United",1],["Salt Works",0,"Dockside FC",1],["Bridge Street",2,"Kiln Athletic",2],["Old Pier",1,"Night Market",5]],
+ [["Dockside FC",2,"Night Market",2],["Tram Line United",3,"Kiln Athletic",0],["Red Lantern",1,"Old Pier",0],["Salt Works",4,"Bridge Street",1]],
+ [["Night Market",3,"Tram Line United",1],["Old Pier",2,"Salt Works",2],["Kiln Athletic",0,"Dockside FC",2],["Bridge Street",1,"Red Lantern",3]],
+ [["Dockside FC",null,"Tram Line United",null,"19:30"],["Night Market",null,"Red Lantern",null,"20:15"],["Salt Works",null,"Kiln Athletic",null,"21:00"],["Old Pier",null,"Bridge Street",null,"21:45"]]
+];
+let sel=null,round=R.length-1;
+const $=id=>document.getElementById(id);
+function standings(){
+ const s={};
+ const g=n=>s[n]||(s[n]={n,p:0,w:0,d:0,l:0,gf:0,ga:0,f:[]});
+ R.forEach(r=>r.forEach(([a,x,b,y])=>{
+  if(x===null)return;
+  const A=g(a),B=g(b);A.p++;B.p++;A.gf+=x;A.ga+=y;B.gf+=y;B.ga+=x;
+  if(x>y){A.w++;B.l++;A.f.push("W");B.f.push("L")}
+  else if(x<y){B.w++;A.l++;B.f.push("W");A.f.push("L")}
+  else{A.d++;B.d++;A.f.push("D");B.f.push("D")}
+ }));
+ return Object.values(s).map(t=>({...t,gd:t.gf-t.ga,pts:t.w*3+t.d}))
+  .sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||a.n.localeCompare(b.n));
+}
+function drawTable(){
+ $("tb").innerHTML=standings().map((t,i)=>`<tr class="${i<4?"top ":""}${sel===t.n?"on":""}" data-t="${t.n}" tabindex="0" aria-pressed="${sel===t.n}">
+  <td>${i+1}</td><td>${t.n}</td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gd>0?"+":""}${t.gd}</td><td class="pts">${t.pts}</td>
+  <td class="form">${t.f.slice(-4).map(x=>`<i class="${x}" title="${x}"></i>`).join("")}</td></tr>`).join("");
+}
+function drawTabs(){
+ $("tabs").innerHTML=R.map((_,i)=>`<button type="button" data-r="${i}" aria-pressed="${i===round}">Round ${i+1}</button>`).join("");
+}
+function drawMatches(){
+ $("ms").innerHTML=R[round].map(([a,x,b,y,t])=>{
+  const done=x!==null,hl=sel&&(a===sel||b===sel);
+  const ca=done?(x>y?"w":x<y?"l":""):"",cb=done?(y>x?"w":y<x?"l":""):"";
+  return `<div class="m${hl?" hl":""}"><span class="t ${ca}">${a}</span><span class="sc${done?"":" up"}">${done?x+" – "+y:"Sat "+t}</span><span class="t ${cb}">${b}</span></div>`}).join("");
+ $("note").textContent=R[round][0][1]===null?"Not played yet. Times are for Saturday 12 December.":"Full time. Winners shown in bold weight, losers faded.";
+}
+function all(){drawTable();drawTabs();drawMatches()}
+$("tb").addEventListener("click",e=>{const r=e.target.closest("tr");if(!r)return;
+ sel=sel===r.dataset.t?null:r.dataset.t;
+ if(sel){const i=R.findIndex(rd=>rd.some(m=>m[0]===sel||m[2]===sel));}
+ all()});
+$("tb").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;round=+b.dataset.r;drawTabs();drawMatches()});
+$("jb").addEventListener("click",()=>{$("jmsg").innerHTML='<h2>You are on the list</h2><p class="ok">A captain will call before Saturday.</p>';$("jb").remove()});
+all();
+</script>
+</body>
+</html>
